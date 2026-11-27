@@ -7,7 +7,16 @@ import jax.numpy as jnp
 import numpy as np
 import pygame
 
-from utils.renderer import BLACK, BLUE, DARK_GRAY, GREEN, RED, WHITE, YELLOW, PygameFrontend
+from utils.renderer import (
+    BLACK,
+    BLUE,
+    DARK_GRAY,
+    GREEN,
+    RED,
+    WHITE,
+    YELLOW,
+    PygameFrontend,
+)
 
 CAR_LENGTH_M = 4.5
 CAR_WIDTH_M = 1.8
@@ -25,7 +34,9 @@ class RobotaxiFrontend(PygameFrontend):
     """Keyboard: up/W throttle, down/S brake, left/A and right/D steer.
 
     With ``record_path`` set, every frame is stored and written as a video when
-    the window closes or ``max_episodes`` episodes have finished.
+    the window closes or ``max_episodes`` episodes have finished. With
+    ``screenshot_path`` set, the frame after ``screenshot_step`` steps is saved as
+    an image and the run stops.
     """
 
     def __init__(
@@ -38,12 +49,17 @@ class RobotaxiFrontend(PygameFrontend):
         record_path=None,
         max_episodes=None,
         realtime=True,
+        screenshot_path=None,
+        screenshot_step=0,
     ):
         super().__init__(env, env_params, init_state, eval_mode=eval_mode, agent_fn=agent_fn)
         pygame.display.set_caption("Robotaxi")
         self.record_path = record_path
         self.max_episodes = max_episodes
         self.realtime = realtime
+        self.screenshot_path = screenshot_path
+        self.screenshot_step = screenshot_step
+        self.steps = 0
         self.decision_rate = env_params.fps / env_params.action_repeat
         self.frames: list[np.ndarray] = []
         self.episode_return = 0.0
@@ -117,6 +133,11 @@ class RobotaxiFrontend(PygameFrontend):
             )
             self.episode_return += float(reward)
             self.draw()
+            self.steps += 1
+            if self.screenshot_path is not None and self.steps >= self.screenshot_step:
+                pygame.image.save(self.screen, str(self.screenshot_path))
+                print(f"saved frame {self.steps} to {self.screenshot_path}")
+                self.running = False
 
             if bool(done):
                 self.last_return, self.episode_return = self.episode_return, 0.0

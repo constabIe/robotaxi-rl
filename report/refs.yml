@@ -1,0 +1,147 @@
+rajamani2012:
+  type: book
+  title: Vehicle Dynamics and Control
+  author: Rajamani, Rajesh
+  edition: 2
+  publisher: Springer
+  date: 2012
+
+kong2015:
+  type: article
+  title: Kinematic and dynamic vehicle models for autonomous driving control design
+  author: ["Kong, Jason", "Pfeiffer, Mark", "Schildbach, Georg", "Borrelli, Francesco"]
+  date: 2015
+  parent:
+    type: proceedings
+    title: IEEE Intelligent Vehicles Symposium (IV)
+
+polack2017:
+  type: article
+  title: "The kinematic bicycle model: A consistent model for planning feasible trajectories for autonomous vehicles?"
+  author: ["Polack, Philip", "Altché, Florent", "d'Andréa-Novel, Brigitte", "de La Fortelle, Arnaud"]
+  date: 2017
+  parent:
+    type: proceedings
+    title: IEEE Intelligent Vehicles Symposium (IV)
+
+kabzan2019:
+  type: article
+  title: "AMZ Driverless: The full autonomous racing system"
+  author: ["Kabzan, Juraj", "Valls, Miguel I.", "Reijgwart, Victor J. F."]
+  date: 2020
+  parent:
+    type: periodical
+    title: Journal of Field Robotics
+    volume: 37
+
+althoff2020:
+  type: report
+  title: "CommonRoad: Vehicle Models (version 2020a)"
+  author: Althoff, Matthias
+  organization: Technical University of Munich
+  date: 2020
+
+coulter1992:
+  type: report
+  title: Implementation of the pure pursuit path tracking algorithm
+  author: Coulter, R. Craig
+  organization: Carnegie Mellon University, Robotics Institute
+  number: CMU-RI-TR-92-01
+  date: 1992
+
+ng1999:
+  type: article
+  title: "Policy invariance under reward transformations: Theory and application to reward shaping"
+  author: ["Ng, Andrew Y.", "Harada, Daishi", "Russell, Stuart"]
+  date: 1999
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning (ICML)
+
+pardo2018:
+  type: article
+  title: Time limits in reinforcement learning
+  author: ["Pardo, Fabio", "Tavakoli, Arash", "Levdik, Vitaly", "Kormushev, Petar"]
+  date: 2018
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning (ICML)
+
+kakade2002:
+  type: article
+  title: Approximately optimal approximate reinforcement learning
+  author: ["Kakade, Sham", "Langford, John"]
+  date: 2002
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning (ICML)
+
+schulman2015:
+  type: article
+  title: Trust region policy optimization
+  author: ["Schulman, John", "Levine, Sergey", "Abbeel, Pieter", "Jordan, Michael", "Moritz, Philipp"]
+  date: 2015
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning (ICML)
+
+schulman2016:
+  type: article
+  title: High-dimensional continuous control using generalized advantage estimation
+  author: ["Schulman, John", "Moritz, Philipp", "Levine, Sergey", "Jordan, Michael", "Abbeel, Pieter"]
+  date: 2016
+  parent:
+    type: proceedings
+    title: International Conference on Learning Representations (ICLR)
+
+schulman2017:
+  type: article
+  title: Proximal policy optimization algorithms
+  author: ["Schulman, John", "Wolski, Filip", "Dhariwal, Prafulla", "Radford, Alec", "Klimov, Oleg"]
+  date: 2017
+  serial-number:
+    arxiv: "1707.06347"
+
+ross2010:
+  type: article
+  title: Efficient reductions for imitation learning
+  author: ["Ross, Stéphane", "Bagnell, J. Andrew"]
+  date: 2010
+  parent:
+    type: proceedings
+    title: International Conference on Artificial Intelligence and Statistics (AISTATS)
+
+ross2011:
+  type: article
+  title: A reduction of imitation learning and structured prediction to no-regret online learning
+  author: ["Ross, Stéphane", "Gordon, Geoffrey", "Bagnell, J. Andrew"]
+  date: 2011
+  parent:
+    type: proceedings
+    title: International Conference on Artificial Intelligence and Statistics (AISTATS)
+
+rajeswaran2018:
+  type: article
+  title: Learning complex dexterous manipulation with deep reinforcement learning and demonstrations
+  author: ["Rajeswaran, Aravind", "Kumar, Vikash", "Gupta, Abhishek", "Vezzani, Giulia", "Schulman, John", "Todorov, Emanuel", "Levine, Sergey"]
+  date: 2018
+  parent:
+    type: proceedings
+    title: "Robotics: Science and Systems (RSS)"
+
+chan1979:
+  type: report
+  title: Updating formulae and a pairwise algorithm for computing sample variances
+  author: ["Chan, Tony F.", "Golub, Gene H.", "LeVeque, Randall J."]
+  organization: Stanford University
+  number: STAN-CS-79-773
+  date: 1979
+
+lu2022:
+  type: article
+  title: Discovered policy optimisation
+  author: ["Lu, Chris", "Kuba, Jakub", "Letcher, Alistair", "Metz, Luke", "Schroeder de Witt, Christian", "Foerster, Jakob"]
+  date: 2022
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems (NeurIPS)

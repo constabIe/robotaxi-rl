@@ -1,0 +1,31 @@
+// How the action propagates through the car model.
+#import "../lib.typ": diagram, node, edge
+
+#let action-chain = diagram(
+  spacing: (11mm, 8mm),
+  node-stroke: 0.6pt,
+  node-corner-radius: 3pt,
+  node-shape: rect,
+  node((0, 0), $a_t = (u_a, u_delta)$, name: <a>),
+  node((1, 0), $a_"cmd"$, name: <acc>),
+  node((1, 1), $delta_"cmd"$, name: <dcmd>),
+  node((2, 0), $F_x$, name: <fx>),
+  node((2, 1), $delta$, name: <delta>),
+  node((3, 1), $alpha_f, alpha_r$, name: <alpha>),
+  node((4, 1), $F_(y f), F_(y r)$, name: <fy>),
+  node((4, 0), $dot(v)_x, dot(v)_y, dot(r)$, name: <acc2>),
+  node((5, 0), $v_x, v_y, r$, name: <vel>),
+  node((6, 0), $X, Y, psi$, name: <pose>),
+  edge(<a>, <acc>, "-|>"),
+  edge(<a>, <dcmd>, "-|>"),
+  edge(<acc>, <fx>, "-|>"),
+  edge(<dcmd>, <delta>, "-|>", label: text(0.8em)[actuator], label-pos: 0.5, label-sep: 0.6em, label-side: left),
+  edge(<delta>, <alpha>, "-|>"),
+  edge(<alpha>, <fy>, "-|>", label: text(0.8em)[tyre], label-sep: 0.6em, label-side: left),
+  edge(<fx>, <acc2>, "-|>"),
+  edge(<fy>, <acc2>, "-|>"),
+  edge(<acc2>, <vel>, "-|>", label: $integral$),
+  edge(<vel>, <pose>, "-|>", label: $integral$),
+  edge(<vel>, (5, 1.8), (3, 1.8), <alpha>, "-|>", stroke: (dash: "dashed")),
+  edge(<vel>, (5, -0.8), (2, -0.8), <fx>, "-|>", stroke: (dash: "dashed")),
+)

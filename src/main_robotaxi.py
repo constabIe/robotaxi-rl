@@ -4,6 +4,8 @@ Examples:
     uv run python src/main_robotaxi.py                       # drive with the arrow keys
     uv run python src/main_robotaxi.py --autopilot --mu 0.3  # scripted driver on a slippery road
     uv run python src/main_robotaxi.py --autopilot --record results/dry.mp4 --headless
+    uv run python src/main_robotaxi.py --autopilot --headless --screenshot report/figures/map1.png
+    uv run python src/main_robotaxi.py --checkpoint results/checkpoints/bc_ppo_seed0.msgpack
 """
 
 import argparse
@@ -29,7 +31,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--autopilot", action="store_true", help="use the scripted driver"
     )
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        help="drive with a trained policy (msgpack from train.py)",
+    )
     parser.add_argument("--record", type=Path, help="write an mp4 of the run")
+    parser.add_argument(
+        "--screenshot", type=Path, help="save one frame as an image (png) and exit"
+    )
+    parser.add_argument(
+        "--screenshot-step",
+        type=int,
+        default=180,
+        help="agent step at which --screenshot is taken",
+    )
     parser.add_argument("--episodes", type=int, help="stop after this many episodes")
     parser.add_argument(
         "--headless", action="store_true", help="no window, run as fast as possible"
@@ -61,8 +77,23 @@ def main() -> None:
     )
     env = AutoResetWrapper(RobotaxiEnv, params, init_state)
 
-    if args.record:
-        args.record.parent.mkdir(parents=True, exist_ok=True)
+    if args.checkpoint:
+        from algorithms.evaluate import load_policy
+        from algorithms.networks import Actor, normalize
+
+        actor_params, norm = load_policy(args.checkpoint)
+
+        @jax.jit
+        def agent_fn(state):
+            obs = RobotaxiEnv.get_observation(state, params).as_vector()
+            return Actor().apply(actor_params, normalize(norm, obs))[0]
+    else:
+        agent_fn = partial(autopilot, params=params)
+    use_agent = args.autopilot or args.checkpoint is not None
+
+    for out in (args.record, args.screenshot):
+        if out:
+            out.parent.mkdir(parents=True, exist_ok=True)
     episodes = (
         args.episodes
         if args.episodes is not None
@@ -73,11 +104,13 @@ def main() -> None:
         env,
         params,
         init_state,
-        eval_mode=args.autopilot,
-        agent_fn=partial(autopilot, params=params),
+        eval_mode=use_agent,
+        agent_fn=agent_fn,
         record_path=args.record,
         max_episodes=episodes,
         realtime=not args.headless,
+        screenshot_path=args.screenshot,
+        screenshot_step=args.screenshot_step,
     ).run()
 
 

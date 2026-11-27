@@ -225,6 +225,26 @@ class RobotaxiEnv(BaseEnv):
     ) -> tuple[
         RobotaxiObservation, RobotaxiState, chex.Array, chex.Array, dict[str, Any]
     ]:
+        """One agent step; the path is re-planned every ``replan_every`` episode steps."""
+        replan = jnp.mod(env_state.time + 1, env_params.replan_every) == 0
+        return RobotaxiEnv.step_replan(key, env_state, action, env_params, replan)
+
+    def step_replan(
+        key: chex.PRNGKey,
+        env_state: RobotaxiState,
+        action: chex.Array,
+        env_params: RobotaxiParams,
+        replan: chex.Array,
+    ) -> tuple[
+        RobotaxiObservation, RobotaxiState, chex.Array, chex.Array, dict[str, Any]
+    ]:
+        """``step`` with an explicit re-planning flag.
+
+        Under ``jax.vmap`` a ``lax.cond`` with a batched predicate becomes a
+        ``select`` that runs the planner in every environment on every step.
+        Batched training passes one scalar ``replan`` for all environments
+        (``in_axes=None``), so the ``cond`` stays a real branch.
+        """
         p, scale = env_params, env_params.meters_per_cell
         action = jnp.clip(jnp.asarray(action, dtype=jnp.float32), -1.0, 1.0)
 
@@ -243,7 +263,7 @@ class RobotaxiEnv(BaseEnv):
         obstacles = jnp.concatenate([env_state.static_obstacles, kinematic], axis=0)
         time = env_state.time + 1
         path = jax.lax.cond(
-            jnp.mod(time, p.replan_every) == 0,
+            replan,
             lambda: BaseEnv._find_path(pos, env_state.goal_pos, obstacles, p),
             lambda: env_state.path_array,
         )

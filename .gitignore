@@ -287,3 +287,10 @@ __marimo__/
 
 .local/
 .claude/
+
+# Report: generated data and build output
+report/data/
+report/*.pdf
+
+# Training logs (metrics are exported to report/data/ by tools/report/export_rl.py)
+runs/
